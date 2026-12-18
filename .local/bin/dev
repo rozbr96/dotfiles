@@ -48,7 +48,7 @@ function enter_shell() {
 if [ ! -z "$1" ]; then
   case $1 in
     create|init)
-      channel="${DEV_NIX_CHANNEL:-26.05}"
+      channel="${DEV_NIX_CHANNEL:-26.11}"
       filename="shell.nix"
 
       shift
