@@ -1,7 +1,7 @@
 
-(defwidget volume-changer [kind]
+(defwidget volume-changer [kind ?always-on]
   (scale
-    :visible {kind == 'source' ? source-volume-visible : sink-volume-visible}
+    :visible {always-on ?: (kind == 'source' ? source-volume-visible : sink-volume-visible)}
     :max max-volume
     :height main-bar-height
     :width max-volume
@@ -10,7 +10,7 @@
     :orientation 'horizontal'
     :onchange `volume set ${kind} {}`))
 
-(defwidget volume-control [kind]
+(defwidget volume-control [kind ?always-on]
   (eventbox
     :tooltip 'Volume'
     :cursor 'pointer'
@@ -23,8 +23,8 @@
       (revealer
         :duration '100ms'
         :transition 'slideleft'
-        :reveal {kind == 'source' ? source-volume-visible : sink-volume-visible}
-        (volume-changer :kind kind))
+        :reveal {always-on ?: (kind == 'source' ? source-volume-visible : sink-volume-visible)}
+        (volume-changer :kind kind :always-on always-on))
       (eventbox
         :onclick `volume mute ${kind} toggle`
         (overlay

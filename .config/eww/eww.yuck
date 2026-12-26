@@ -9,3 +9,4 @@
 (include 'windows/calendar.yuck')
 (include 'windows/disks.yuck')
 (include 'windows/wallpaperer.yuck')
+(include 'windows/volume.yuck')
