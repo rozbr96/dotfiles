@@ -1,0 +1,14 @@
+
+(include 'widgets/volume-control.yuck')
+
+(defwindow volume [monitor]
+  :monitor monitor
+  :stacking 'overlay'
+  :focusable false
+  :geometry (geometry
+              :anchor 'center'
+              :width '200px'
+              :height '40px')
+  (volume-control
+    :kind 'sink'
+    :always-on true))

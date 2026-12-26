@@ -2,6 +2,10 @@ hl.bind('XF86AudioPlay', hl.dsp.exec_cmd('playerctl play-pause'), { locked = tru
 hl.bind('XF86AudioNext', hl.dsp.exec_cmd('playerctl next'), { locked = true })
 hl.bind('XF86AudioPrev', hl.dsp.exec_cmd('playerctl previous'), { locked = true })
 
+hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd('volume changer open'))
+hl.bind('XF86AudioLowerVolume', hl.dsp.exec_cmd('volume changer open'))
+hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd('volume changer close'), { release = true })
+hl.bind('XF86AudioLowerVolume', hl.dsp.exec_cmd('volume changer close'), { release = true })
 hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd('volume increase sink'), { repeating = true })
 hl.bind('XF86AudioLowerVolume', hl.dsp.exec_cmd('volume decrease sink'), { repeating = true })
 hl.bind('XF86AudioMute', hl.dsp.exec_cmd('volume mute sink toggle'))

@@ -83,6 +83,29 @@ case $1 in
     esac
   ;;
 
+  changer)
+    pidfile="$XDG_RUNTIME_DIR/volume-osd-close.pid"
+
+    case "$2" in
+      open)
+        [ ! -f "$pidfile" ] && eww open volume --arg monitor="$(eww get monitors)" && exit 0
+
+        kill "$(cat "$pidfile")" 2>/dev/null
+        rm -f "$pidfile"
+      ;;
+
+      close)
+        (
+          sleep 2
+
+          [ -f "$pidfile" ] && rm -f "$pidfile" && eww close volume
+        ) &
+
+        echo $! > "$pidfile"
+      ;;
+    esac
+  ;;
+
   mute)
     case "$2" in
       sink)
